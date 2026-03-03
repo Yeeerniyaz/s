@@ -1,0 +1,5 @@
+node_modules/
+data/
+Готовый_Счет.docx
+*.docx
+!template.docx
