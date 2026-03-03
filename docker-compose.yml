@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  s-invoice:
+    # Имя контейнера для удобства в Portainer
+    container_name: s-invoice-app
+    # Если собираешь прямо из репозитория:
+    build: .
+    # Если образ уже собран, можно указать image: твой_логин/s-invoice:latest
+    restart: unless-stopped
+    ports:
+      # Пробрасываем порт: Внешний 2727 -> Внутренний 2727
+      - "2727:2727"
+    volumes:
+      # ЖЕЛЕЗОБЕТОННОЕ ПРАВИЛО: Сохраняем базу данных на хосте!
+      # Левая часть — путь на твоем сервере (рядом с compose-файлом)
+      # Правая часть — путь внутри контейнера
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Almaty
