@@ -1,0 +1,543 @@
+/* ==========================================================================
+   S INVOICE - Core Stylesheet (Redesign 2.0 - Mobile First)
+   Architecture: CSS Grid / Flexbox / Component-based
+   Theme: Deep Black / Bold Orange Accent
+   ========================================================================== */
+
+:root {
+  /* Цветовая палитра */
+  --bg-color: #080808; /* Глубокий черный фон */
+  --card-bg: #121212; /* Фон карточек (чуть светлее) */
+  --item-bg: #1a1a1a; /* Фон для строк товаров */
+  --text-main: #e0e0e0; /* Основной текст */
+  --text-muted: #888888; /* Второстепенный текст */
+  --accent-orange: #ff6b00; /* Основной акцентный цвет (фирменный) */
+  --accent-hover: #e66000; /* Цвет акцента при наведении */
+  --border-color: #2a2a2a; /* Цвет границ */
+  --error-color: #ff4444; /* Цвет ошибок */
+  --success-color: #28a745; /* Цвет успеха */
+  --success-hover: #218838;
+
+  /* Типографика и геометрия */
+  --font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --border-radius: 8px;
+  --transition-speed: 0.2s;
+}
+
+/* ==========================================================================
+   Сброс стилей (Reset)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Фикс для iOS/Android чтобы не было серого выделения при тапе */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   Утилиты и Типографика
+   ========================================================================== */
+.text-accent {
+  color: var(--accent-orange);
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.badge {
+  background-color: rgba(255, 107, 0, 0.15);
+  color: var(--accent-orange);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+/* ==========================================================================
+   Лейаут (Layout)
+   ========================================================================== */
+.app-header {
+  background-color: var(--card-bg);
+  border-bottom: 2px solid var(--accent-orange);
+  padding: 20px 0;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.grid-layout-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Покупатель шире, настройки счета уже */
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   Карточки секций (Cards)
+   ========================================================================== */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+/* ==========================================================================
+   Формы (Forms)
+   ========================================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input {
+  width: 100%;
+  background-color: #1e1e1e;
+  border: 1px solid var(--border-color);
+  color: #ffffff;
+  padding: 14px 16px; /* Увеличен padding для удобства пальцев на мобилке */
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  transition:
+    border-color var(--transition-speed),
+    box-shadow var(--transition-speed);
+}
+
+input::placeholder {
+  color: #555555;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.2);
+}
+
+/* Скрываем стрелки у number инпутов */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ==========================================================================
+   Карточки товаров (Items Grid) - ЗАМЕНА ТАБЛИЦЕ
+   ========================================================================== */
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.item-card {
+  display: grid;
+  /* Десктопный вид: 5 колонок + кнопка */
+  grid-template-columns: 3fr 0.8fr 1fr 1.5fr 1.5fr auto;
+  gap: 12px;
+  background-color: var(--item-bg);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  align-items: end; /* Прижимаем инпуты к низу, чтобы лейблы были ровно сверху */
+  transition:
+    border-color var(--transition-speed),
+    transform var(--transition-speed);
+}
+
+.item-card:hover {
+  border-color: #444;
+}
+
+.item-card .form-group {
+  margin-bottom: 0;
+}
+
+/* Лейблы внутри карточек товаров делаем еще мельче */
+.item-card label {
+  font-size: 11px;
+  color: #666;
+}
+
+.item-total-display {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-orange);
+  padding-bottom: 12px; /* Выравнивание с текстом в инпутах */
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Кнопки (Buttons)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  transition: all var(--transition-speed) ease;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--success-hover);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-large {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-danger-text {
+  background: none;
+  border: none;
+  color: var(--error-color);
+  font-size: 24px;
+  padding: 8px 12px;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 4px;
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+
+.btn-danger-text:hover {
+  opacity: 1;
+  background-color: rgba(255, 68, 68, 0.1);
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 32px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-close:hover {
+  color: var(--error-color);
+}
+
+/* Плавающая кнопка для мобилок (FAB - Floating Action Button) */
+.fab-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+  color: white;
+  font-size: 32px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  transition:
+    transform var(--transition-speed),
+    background-color var(--transition-speed);
+}
+
+.fab-btn:hover {
+  transform: scale(1.08);
+  background-color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   Итоги (Totals)
+   ========================================================================== */
+.totals-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  width: 320px;
+  font-size: 16px;
+}
+
+.grand-total {
+  font-size: 24px;
+  font-weight: 800;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+.action-bar-bottom {
+  margin-top: 40px;
+  margin-bottom: 80px; /* Отступ для мобилок, чтобы кнопка не перекрывала FAB */
+}
+
+/* ==========================================================================
+   Модальное окно (Modal)
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-speed);
+}
+
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px;
+  transform: translateY(20px);
+  transition: transform var(--transition-speed);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Утилиты видимости (Visibility)
+   ========================================================================== */
+@media (min-width: 769px) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Адаптивность (Mobile First & Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .grid-layout-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .totals-row {
+    width: 100%;
+  }
+
+  .card {
+    padding: 16px;
+  }
+  .app-header h1 {
+    font-size: 22px;
+  }
+
+  /* Перестройка карточки товара в мобильный вид */
+  .item-card {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "name name"
+      "type qty"
+      "price total"
+      "action action";
+    gap: 16px 12px;
+    align-items: center;
+  }
+
+  /* Назначаем области сетки для мобильного вида */
+  .item-card .field-name {
+    grid-area: name;
+  }
+  .item-card .field-type {
+    grid-area: type;
+  }
+  .item-card .field-qty {
+    grid-area: qty;
+  }
+  .item-card .field-price {
+    grid-area: price;
+  }
+  .item-card .field-total {
+    grid-area: total;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .item-card .field-action {
+    grid-area: action;
+    text-align: right;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 12px;
+  }
+
+  /* Убираем отступы лейблов снизу на мобилке для центрирования */
+  .item-total-display {
+    padding-bottom: 0;
+  }
+  .btn-danger-text {
+    padding: 4px 16px;
+    border: 1px solid #ff4444;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+  }
+}

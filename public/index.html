@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>S INVOICE | Smart Generator</title>
+    <link rel="stylesheet" href="/css/index.css" />
+  </head>
+  <body>
+    <datalist id="product-suggestions"></datalist>
+    <datalist id="buyer-suggestions"></datalist>
+
+    <header class="app-header">
+      <div class="container header-container">
+        <h1><span class="text-accent">S</span> INVOICE</h1>
+        <div class="header-actions">
+          <button
+            id="openSellerModalBtn"
+            class="btn btn-outline"
+            title="Настройки реквизитов компании"
+          >
+            ⚙️ Реквизиты
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid-layout-top">
+        <section class="card section-buyer">
+          <div class="card-header-flex">
+            <h2 class="card-title">Данные плательщика</h2>
+            <span class="badge">Автосохранение</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="buyer_name">Наименование компании / ФИО</label>
+              <input
+                type="text"
+                id="buyer_name"
+                list="buyer-suggestions"
+                placeholder="Начните вводить название..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="buyer_bin">ИИН / БИН</label>
+              <input
+                type="text"
+                id="buyer_bin"
+                placeholder="123456789012"
+                inputmode="numeric"
+                maxlength="12"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="buyer_phone">Телефон</label>
+              <input
+                type="tel"
+                id="buyer_phone"
+                placeholder="+7 (700) 000-00-00"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="buyer_address">Юридический / Фактический адрес</label>
+              <input
+                type="text"
+                id="buyer_address"
+                placeholder="г. Алматы, пр. Аль-Фараби..."
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="buyer_contact">Контактное лицо (ФИО)</label>
+              <input
+                type="text"
+                id="buyer_contact"
+                placeholder="Сагыныш Урусбеков"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="card section-meta">
+          <h2 class="card-title">Параметры счета</h2>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="invoice_number">Номер счета</label>
+              <input
+                type="text"
+                id="invoice_number"
+                placeholder="Оставьте пустым для автогенерации"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="invoice_date">Дата выставления</label>
+              <input type="date" id="invoice_date" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card section-items full-width">
+        <div class="card-header-flex">
+          <h2 class="card-title">Позиции в счете</h2>
+          <button id="addItemBtnDesktop" class="btn btn-primary hidden-mobile">
+            + Добавить позицию
+          </button>
+        </div>
+
+        <div id="itemsContainer" class="items-list"></div>
+
+        <div class="totals-wrapper">
+          <div class="totals-row">
+            <span>В том числе НДС (16%):</span>
+            <span id="displayTotalVat" class="totals-value text-muted"
+              >0 ₸</span
+            >
+          </div>
+          <div class="totals-row grand-total">
+            <span>ИТОГО К ОПЛАТЕ:</span>
+            <span id="displayTotalSum" class="totals-value text-accent"
+              >0 ₸</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <div class="action-bar-bottom">
+        <button id="generateInvoiceBtn" class="btn btn-success btn-large">
+          Сгенерировать документ (DOCX)
+        </button>
+      </div>
+    </main>
+
+    <button
+      id="addItemBtnMobile"
+      class="fab-btn hidden-desktop"
+      title="Добавить позицию"
+    >
+      +
+    </button>
+
+    <div id="sellerModal" class="modal-overlay">
+      <div class="modal-content card">
+        <div class="modal-header">
+          <h2 class="card-title">Реквизиты вашей компании</h2>
+          <button id="closeModalIcon" class="btn-close">&times;</button>
+        </div>
+
+        <div class="modal-body form-grid">
+          <div class="form-group full-width">
+            <label for="seller_name">Название компании (Получатель)</label>
+            <input type="text" id="seller_name" placeholder='ТОО "Форстрейд"' />
+          </div>
+
+          <div class="form-group">
+            <label for="seller_bin">БИН / ИИН</label>
+            <input type="text" id="seller_bin" placeholder="140240021186" />
+          </div>
+
+          <div class="form-group">
+            <label for="seller_kpp">КПП</label>
+            <input type="text" id="seller_kpp" placeholder="17" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="seller_iban">IBAN (Счет №)</label>
+            <input
+              type="text"
+              id="seller_iban"
+              placeholder="KZ22722S000001455222"
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="seller_bank_name">Банк получателя</label>
+            <input
+              type="text"
+              id="seller_bank_name"
+              placeholder='АО "Kaspi Bank"'
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="seller_bik">БИК</label>
+            <input type="text" id="seller_bik" placeholder="CASPKZKA" />
+          </div>
+
+          <div class="form-group">
+            <label for="seller_bank_code">Код банка</label>
+            <input type="text" id="seller_bank_code" placeholder="710" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="closeModalBtn" class="btn btn-outline">Отмена</button>
+          <button id="saveSellerBtn" class="btn btn-primary">
+            Сохранить в базу
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/jss/api.js"></script>
+    <script type="module" src="/jss/app.js"></script>
+  </body>
+</html>
